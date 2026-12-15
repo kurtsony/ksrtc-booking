@@ -3,9 +3,9 @@ import { prisma } from "@/lib/prisma"
 import { withAuth } from "@/lib/middleware"
 
 export const GET = withAuth(
-  async (req: NextRequest, userId: number, context: { params: { reservationId: string } }) => {
+  async (req: NextRequest, userId: number, context: { params: Promise<{ reservationId: string }> }) => {
     try {
-      const reservationId = Number.parseInt(context.params.reservationId)
+      const reservationId = Number.parseInt((await context.params).reservationId)
 
       if (isNaN(reservationId)) {
         return NextResponse.json({ error: "Invalid reservation ID" }, { status: 400 })

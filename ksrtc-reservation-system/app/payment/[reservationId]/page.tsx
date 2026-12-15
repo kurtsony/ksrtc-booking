@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -27,7 +27,8 @@ interface Reservation {
   }
 }
 
-export default function PaymentPage({ params }: { params: { reservationId: string } }) {
+export default function PaymentPage() {
+  const params = useParams<{ reservationId: string }>()
   const [reservation, setReservation] = useState<Reservation | null>(null)
   const [paymentMethod, setPaymentMethod] = useState("credit_card")
   const [loading, setLoading] = useState(true)

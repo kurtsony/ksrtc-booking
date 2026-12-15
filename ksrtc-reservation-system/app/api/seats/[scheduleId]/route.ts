@@ -1,9 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 
-export async function GET(req: NextRequest, { params }: { params: { scheduleId: string } }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ scheduleId: string }> }) {
   try {
-    const scheduleId = Number.parseInt(params.scheduleId)
+    const scheduleId = Number.parseInt((await params).scheduleId)
 
     if (isNaN(scheduleId)) {
       return NextResponse.json({ error: "Invalid schedule ID" }, { status: 400 })
