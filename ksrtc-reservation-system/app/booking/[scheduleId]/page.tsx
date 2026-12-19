@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -36,7 +36,8 @@ interface BookingData {
   seats: Seat[]
 }
 
-export default function BookingPage({ params }: { params: { scheduleId: string } }) {
+export default function BookingPage() {
+  const params = useParams<{ scheduleId: string }>()
   const [bookingData, setBookingData] = useState<BookingData | null>(null)
   const [selectedSeats, setSelectedSeats] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
